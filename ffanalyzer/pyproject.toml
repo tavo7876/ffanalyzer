@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ffanalyzer"
+version = "0.1.0"
+description = "ESPN fantasy football analyzer: start/sit, waivers, trades and league stats (Full PPR)."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Tate" }]
+dependencies = ["espn_api>=0.45", "rich>=13"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+ffa = "ffanalyzer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
